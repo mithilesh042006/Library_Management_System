@@ -13,8 +13,8 @@ const CustomerManagement = () => {
   });
   const [searchTerm, setSearchTerm] = useState('');
 
-  // API base URL
-  const API_BASE_URL = 'https://librarymanagementsystem-production-7e31.up.railway.app';
+  // API base URL (use localhost for local development)
+  const API_BASE_URL = 'http://localhost:5000';
 
   // Fetch all customers
   const fetchCustomers = async () => {
@@ -100,7 +100,7 @@ const CustomerManagement = () => {
     if (!window.confirm('Are you sure you want to delete this customer?')) {
       return;
     }
-    
+
     setLoading(true);
     setError('');
     try {
@@ -123,7 +123,7 @@ const CustomerManagement = () => {
   // Filter customers based on search term
   const filteredCustomers = customers.filter(customer => {
     return customer.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-           customer.membership.toLowerCase().includes(searchTerm.toLowerCase());
+      customer.membership.toLowerCase().includes(searchTerm.toLowerCase());
   });
 
   // Load all customers on component mount
@@ -157,21 +157,21 @@ const CustomerManagement = () => {
                 type="text"
                 placeholder="Name"
                 value={formData.name}
-                onChange={(e) => setFormData({...formData, name: e.target.value})}
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 required
               />
               <input
                 type="number"
                 placeholder="Age"
                 value={formData.age}
-                onChange={(e) => setFormData({...formData, age: e.target.value})}
+                onChange={(e) => setFormData({ ...formData, age: e.target.value })}
                 required
               />
             </div>
             <div className="form-row">
               <select
                 value={formData.membership}
-                onChange={(e) => setFormData({...formData, membership: e.target.value})}
+                onChange={(e) => setFormData({ ...formData, membership: e.target.value })}
                 required
               >
                 <option value="">Select Membership</option>
@@ -189,10 +189,10 @@ const CustomerManagement = () => {
       {/* Customers List */}
       <div className="customers-list">
         <h3>Customers ({filteredCustomers.length})</h3>
-        
+
         {error && <div className="error">{error}</div>}
         {loading && <div className="loading">Loading...</div>}
-        
+
         <div className="customers-grid">
           {filteredCustomers.map(customer => (
             <div key={customer._id} className="customer-card">
@@ -200,8 +200,8 @@ const CustomerManagement = () => {
               <p><strong>Age</strong> <span>{customer.age} years</span></p>
               <p><strong>Membership</strong> <span className={`membership-badge ${customer.membership.toLowerCase()}`}>{customer.membership}</span></p>
               <div className="customer-actions">
-                <button 
-                  className="delete-btn" 
+                <button
+                  className="delete-btn"
                   onClick={() => deleteCustomer(customer._id)}
                 >
                   Delete
@@ -210,7 +210,7 @@ const CustomerManagement = () => {
             </div>
           ))}
         </div>
-        
+
         {filteredCustomers.length === 0 && !loading && (
           <p className="no-customers">No customers found.</p>
         )}

@@ -3,6 +3,7 @@ const mongoose = require("mongoose");
 const cors = require("cors");
 
 require("dotenv").config();
+console.log("MongoDB URI:",process.env.MONGO_URI);
 
 const app = express();
 
@@ -16,7 +17,9 @@ app.use("/customers", customerRoutes);
 app.use("/books", bookRoutes);
 
 // MongoDB Connection
+console.log("MongoDB URI:",process.env.MONGO_URI);
 mongoose.connect(process.env.MONGO_URI, {
+
   dbName: "libraryDB"
 })
   .then(() => console.log("MongoDB Connected to libraryDB"))

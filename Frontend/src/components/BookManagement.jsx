@@ -28,8 +28,8 @@ const BookManagement = () => {
     years.push(y);
   }
 
-  // API base URL
-  const API_BASE_URL = 'https://librarymanagementsystem-production-7e31.up.railway.app';
+  // API base URL (use localhost for local development)
+  const API_BASE_URL = 'http://localhost:5000';
 
   // Fetch all books
   const fetchBooks = async () => {
@@ -198,7 +198,7 @@ const BookManagement = () => {
     if (!window.confirm('Are you sure you want to delete this book? Note: You can only delete books with 0 available copies.')) {
       return;
     }
-    
+
     setLoading(true);
     setError('');
     try {
@@ -233,11 +233,11 @@ const BookManagement = () => {
   // Filter books based on search term
   const filteredBooks = books.filter(book => {
     const matchesSearch = book.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         book.author.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         book.category.toLowerCase().includes(searchTerm.toLowerCase());
-    
+      book.author.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      book.category.toLowerCase().includes(searchTerm.toLowerCase());
+
     const matchesYear = !yearFilter || book.publishedYear >= parseInt(yearFilter);
-    
+
     return matchesSearch && matchesYear;
   });
 
@@ -250,30 +250,30 @@ const BookManagement = () => {
     <div className="book-management">
       <div className="section-header">
         <h2>📚 Book Inventory</h2>
-        
+
         {/* Tabs */}
         <div className="tabs">
-          <button 
-            className={activeTab === 'all' ? 'active' : ''} 
+          <button
+            className={activeTab === 'all' ? 'active' : ''}
             onClick={() => handleTabChange('all')}
           >
             All Books
           </button>
-          <button 
-            className={activeTab === 'fiction' ? 'active' : ''} 
+          <button
+            className={activeTab === 'fiction' ? 'active' : ''}
             onClick={() => handleTabChange('fiction')}
           >
             Fiction
           </button>
-          <button 
-            className={activeTab === 'recent' ? 'active' : ''} 
+          <button
+            className={activeTab === 'recent' ? 'active' : ''}
             onClick={() => handleTabChange('recent')}
           >
             Recent
           </button>
         </div>
       </div>
-      
+
       <div className="controls">
 
         {/* Search and Filter */}
@@ -305,14 +305,14 @@ const BookManagement = () => {
                 type="text"
                 placeholder="Title"
                 value={formData.title}
-                onChange={(e) => setFormData({...formData, title: e.target.value})}
+                onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                 required
               />
               <input
                 type="text"
                 placeholder="Author"
                 value={formData.author}
-                onChange={(e) => setFormData({...formData, author: e.target.value})}
+                onChange={(e) => setFormData({ ...formData, author: e.target.value })}
                 required
               />
             </div>
@@ -321,14 +321,14 @@ const BookManagement = () => {
                 type="text"
                 placeholder="Category"
                 value={formData.category}
-                onChange={(e) => setFormData({...formData, category: e.target.value})}
+                onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                 required
               />
               <input
                 type="number"
                 placeholder="Published Year"
                 value={formData.publishedYear}
-                onChange={(e) => setFormData({...formData, publishedYear: e.target.value})}
+                onChange={(e) => setFormData({ ...formData, publishedYear: e.target.value })}
                 required
               />
             </div>
@@ -337,7 +337,7 @@ const BookManagement = () => {
                 type="number"
                 placeholder="Available Copies"
                 value={formData.availableCopies}
-                onChange={(e) => setFormData({...formData, availableCopies: e.target.value})}
+                onChange={(e) => setFormData({ ...formData, availableCopies: e.target.value })}
                 required
               />
             </div>
@@ -361,7 +361,7 @@ const BookManagement = () => {
                 type="text"
                 placeholder="Book ID"
                 value={updateData.id}
-                onChange={(e) => setUpdateData({...updateData, id: e.target.value})}
+                onChange={(e) => setUpdateData({ ...updateData, id: e.target.value })}
                 required
               />
             </div>
@@ -370,13 +370,13 @@ const BookManagement = () => {
                 type="number"
                 placeholder="Copies to add/remove (e.g., 5 or -2)"
                 value={updateData.copiesChange}
-                onChange={(e) => setUpdateData({...updateData, copiesChange: parseInt(e.target.value) || 0})}
+                onChange={(e) => setUpdateData({ ...updateData, copiesChange: parseInt(e.target.value) || 0 })}
               />
               <input
                 type="text"
                 placeholder="New Category"
                 value={updateData.newCategory}
-                onChange={(e) => setUpdateData({...updateData, newCategory: e.target.value})}
+                onChange={(e) => setUpdateData({ ...updateData, newCategory: e.target.value })}
               />
             </div>
             <button type="submit" disabled={loading}>Update Book</button>
@@ -387,10 +387,10 @@ const BookManagement = () => {
       {/* Books List */}
       <div className="books-list">
         <h3>Books ({filteredBooks.length})</h3>
-        
+
         {error && <div className="error">{error}</div>}
         {loading && <div className="loading">Loading...</div>}
-        
+
         <div className="books-grid">
           {filteredBooks.map(book => (
             <div key={book._id} className="book-card">
@@ -402,8 +402,8 @@ const BookManagement = () => {
               <p><strong>Stock</strong> <span>{book.availableCopies} copies</span></p>
               <p><strong>Created</strong> <span>{new Date(book.createdAt).toLocaleDateString()}</span></p>
               <div className="book-actions">
-                <button 
-                  className="delete-btn" 
+                <button
+                  className="delete-btn"
                   onClick={() => deleteBook(book._id)}
                   title={book.availableCopies > 0 ? "Note: Can only delete books with 0 copies" : "Delete book"}
                 >
@@ -413,7 +413,7 @@ const BookManagement = () => {
             </div>
           ))}
         </div>
-        
+
         {filteredBooks.length === 0 && !loading && (
           <p className="no-books">No books found.</p>
         )}
